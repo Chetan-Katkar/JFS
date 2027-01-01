@@ -1,0 +1,150 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[margin=0.4in]{geometry} 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref} 
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{mygrey}{gray}{.85}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\pagestyle{empty}
+
+\setlist[itemize]{noitemsep, topsep=2pt, parsep=2pt, partopsep=0pt, leftmargin=15pt}
+
+
+\newcommand{\resheading}[1]{{\large \colorbox{mygrey}{\begin{minipage}{\textwidth}{\textbf{#1 \vphantom{p\^{E}}}}\end{minipage}}}\vspace{4pt}}
+\newcommand{\ressubheading}[4]{%
+\noindent\textbf{#1}\hfill #2\\
+\noindent\textit{#3}\hfill\textit{#4}\par\vspace{-2pt}}
+
+\renewcommand\labelitemii{$\bullet$}
+\let\labelitemi\labelitemii
+
+\begin{document}
+
+\begin{center}
+    {\textbf{\huge Chetan Katkar}} \\
+    \vspace{4pt}
+    Navi Mumbai, Maharashtra, India \\
+    \vspace{2pt}
+    {\small 
+    9987925791 \quad $|$ \quad 
+    \href{mailto:chetankatkar0307@gmail.com}{chetankatkar0307@gmail.com} \quad $|$ \quad 
+    \href{https://www.linkedin.com/in/chetan-katkar-676099362}{linkedin.com/in/chetan-katkar} \\
+    \vspace{2pt}
+    \href{https://github.com/Chetan-Katkar}{github.com/Chetan-Katkar} \quad $|$ \quad 
+    \href{https://leetcode.com/u/ChetanKatkar/}{leetcode.com/u/ChetanKatkar} \quad $|$ \quad 
+    \href{https://codeforces.com/profile/chetankatkar0307}{codeforces.com/chetankatkar0307}
+    }
+\end{center}
+\vspace{-4pt}
+\hrule
+\vspace{6pt}
+
+% ================= PROFESSIONAL SUMMARY =================
+\resheading{Professional Summary}
+
+\begin{itemize}[leftmargin=0pt, label={}]
+\item {\footnotesize Final-year Computer Engineering student focused on backend software development with Java and Spring Boot. Built JWT-secured REST services and an AWS-backed Rust/Tauri desktop application with 100+ active installs. Currently developing PingGuard, an uptime-monitoring service using Spring Boot, PostgreSQL, and Docker.
+}
+\end{itemize}
+\vspace{2pt}
+
+% ================= EDUCATION =================
+\resheading{Education}
+
+\ressubheading{Vidyalankar Institute of Technology}{Mumbai, India}
+{Bachelor of Technology (B.Tech) in Computer Engineering}{Expected 2027}
+{\footnotesize
+\begin{itemize}
+\item \textbf{CGPA:} 9.33 / 10 \textit{(up to Semester VI; equivalent to 81.04\%)}
+\item \textbf{HSC (Class XII, Science):} 81.83\% -- Maharashtra State Board, 2023
+\item \textbf{SSC (Class X):} 83.20\% -- Maharashtra State Board, 2021
+\item \textbf{Relevant Coursework:} Data Structures \& Algorithms, Operating Systems, Database Management Systems, Computer Networks, Object-Oriented Programming, Software Engineering
+\end{itemize}
+}
+\vspace{4pt}
+
+% ================= TECHNICAL SKILLS =================
+\resheading{Technical Skills}
+
+{\footnotesize
+\noindent\textbf{Languages:} Java, Python, C, Rust, SQL\\
+\noindent\textbf{Backend:} Spring Boot, Spring Security, REST APIs, JPA/Hibernate, JWT Authentication, Microservices\\
+\noindent\textbf{Databases:} PostgreSQL, MySQL, MongoDB, AWS DynamoDB\\
+\noindent\textbf{DevOps \& Tools:} Docker, Git, GitHub, AWS Lambda, API Gateway, DynamoDB, Maven, JUnit
+}
+\vspace{4pt}
+
+% ================= WORK EXPERIENCE =================
+\resheading{Work Experience}
+
+\ressubheading{Cloud Counselage Pvt. Ltd.}{Mumbai, India}
+{Machine Learning Intern}{May 2026 -- June 2026}
+{\footnotesize
+\begin{itemize}
+\item Developed and deployed machine-learning models during a \textbf{240-hour} internship.
+\item Received a \textbf{5/5 satisfaction rating} from the team lead for technical delivery, communication, and overall contribution.
+\end{itemize}
+}
+\vspace{4pt}
+
+% ================= PROJECTS =================
+\resheading{Projects}
+
+\ressubheading{PingGuard -- Uptime Monitoring SaaS Platform}{Java, Spring Boot, PostgreSQL, Docker}
+{\href{https://github.com/Chetan-Katkar/PingGuard}{github.com/Chetan-Katkar/PingGuard}}{(Jul 2026 -- Present)}
+{\footnotesize
+\begin{itemize}
+\item Developing an uptime-monitoring service in \textbf{Java 21} and \textbf{Spring Boot 3} with a layered Controller--Service--Repository architecture.
+\item Implemented registration and login REST endpoints with \textbf{JWT} authentication and a custom \textbf{Spring Security} request filter.
+\item Designed PostgreSQL persistence with JPA/Hibernate entities and automatic timestamp initialization using \texttt{@PrePersist}.
+\item Containerized the application and database with \textbf{Docker Compose}; added request validation, appropriate HTTP status codes, and centralized error handling.
+\end{itemize}
+}
+\vspace{6pt}
+
+\ressubheading{LookUp -- System-wide Dictionary Application}{Rust, Tauri, AWS Lambda, DynamoDB}
+{\href{https://lookup.theboddh.in}{lookup.theboddh.in}}{(Apr 2026 -- May 2026)}
+{\footnotesize
+\begin{itemize}
+\item Built a \textbf{Rust/Tauri} desktop dictionary application for Windows and macOS with \textbf{100+ active installs}.
+\item Implemented its licensing backend using \textbf{AWS API Gateway, Lambda, and DynamoDB}, with hardware-bound activation.
+\item Integrated OS clipboard lookup and a dual-API fallback to keep word lookups under one second.
+\end{itemize}
+}
+\vspace{4pt}
+
+% ================= CERTIFICATIONS =================
+\resheading{Certifications \& Training}
+
+{\footnotesize
+\begin{itemize}
+\item \textbf{Princeton University (COS 126, COS 226):} Intro to CS, Algorithms and Data Structures
+\item \textbf{University of Pennsylvania (CIS 1210):} Data Structures, JUnit Testing
+\item \textbf{PACT:} Graph Algorithms, Dynamic Programming, NP-Completeness, Discrete Maths
+\item \textbf{CDAC:} MySQL and MongoDB -- Final Grade: \textbf{A}
+\end{itemize}
+}
+\vspace{4pt}
+
+% ================= ACHIEVEMENTS =================
+\resheading{Achievements \& Problem Solving}
+
+{\footnotesize
+\begin{itemize}
+\item Solved \textbf{520+ problems} on LeetCode (contest rating: \textbf{1,570}; top \textbf{29.18\%}; 20 contests attended); maintained a \textbf{188-day streak} with 764+ submissions across 309 active days.
+\item Solved \textbf{108 problems} on Codeforces (rating: \textbf{880}) and maintained a \textbf{22-day} consecutive solve streak.
+\item Placed \textbf{3rd} in Surge -- Algorithm Auction, a competitive-programming contest.
+\item Placed \textbf{3rd} in Bug Auction (March 2026), a debugging and code-analysis competition.
+\end{itemize}
+}
+
+\end{document}
