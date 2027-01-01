@@ -1,15 +1,12 @@
 package authservice.repository;
 
 import authservice.entities.UserInfo;
-import org.springframework.data.jpa.repository.EntityGraph;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-public interface UserRepository extends JpaRepository<UserInfo, String> {
-
-    boolean existsByUsernameIgnoreCase(String username);
-
-    @EntityGraph(attributePaths = "roles")
-    Optional<UserInfo> findByUsernameIgnoreCase(String username);
-}
+@Repository
+public interface UserRepository extends CrudRepository<UserInfo, Long>
+{
+    public UserInfo findByUsername(String username);}

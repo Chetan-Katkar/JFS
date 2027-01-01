@@ -1,17 +1,12 @@
 package authservice.repository;
 
 import authservice.entities.RefreshToken;
-import jakarta.persistence.LockModeType;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-public interface RefreshTokenRepository extends JpaRepository<RefreshToken, String> {
-
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select token from RefreshToken token join fetch token.userInfo where token.tokenHash = :tokenHash")
-    Optional<RefreshToken> findByTokenHashForUpdate(@Param("tokenHash") String tokenHash);
-}
+@Repository
+public interface RefreshTokenRepository extends CrudRepository<RefreshToken, Integer>
+{
+    Optional<RefreshToken> findByToken(String token);}

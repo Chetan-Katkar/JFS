@@ -1,6 +1,5 @@
 package authservice.controller;
 
-import authservice.service.AuthenticationService;
 import authservice.service.CustomUserDetails;
 import authservice.dto.LoginRequest;
 import authservice.dto.RefreshTokenRequest;

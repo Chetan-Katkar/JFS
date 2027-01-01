@@ -6,30 +6,27 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.List;
 
-public final class CustomUserDetails implements UserDetails {
+public class CustomUserDetails extends UserInfo
+        implements UserDetails
+{
 
-    private final String userId;
-    private final String username;
-    private final String password;
-    private final Set<GrantedAuthority> authorities;
+    private String username;
+    private String password;
+    Collection<? extends GrantedAuthority> authorities;
 
-    public CustomUserDetails(UserInfo user) {
-        this.userId = user.getUserId();
-        this.username = user.getUsername();
-        this.password = user.getPassword();
-        this.authorities = user.getRoles().stream()
-                .map(UserRoles::getName)
-                .map(role -> role.startsWith("ROLE_") ? role : "ROLE_" + role.toUpperCase())
-                .map(SimpleGrantedAuthority::new)
-                .collect(Collectors.toUnmodifiableSet());
-    }
+    public CustomUserDetails(UserInfo byUsername) {
+        this.username = byUsername.getUsername();
+        this.password= byUsername.getPassword();
+        List<GrantedAuthority> auths = new ArrayList<>();
 
-    public String getUserId() {
-        return userId;
+        for(UserRoles role : byUsername.getRoles()){
+            auths.add(new SimpleGrantedAuthority(role.getName().toUpperCase()));
+        }
+        this.authorities = auths;
     }
 
     @Override
