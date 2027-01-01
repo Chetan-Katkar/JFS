@@ -1,39 +1,40 @@
 package authservice.entities;
 
-import jakarta.persistence.Column;
+import com.fasterxml.jackson.databind.PropertyNamingStrategy;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import lombok.Getter;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
 
 @Entity
-@Table(name = "refresh_tokens")
-@Getter
-@Setter
+@Data
+@AllArgsConstructor
 @NoArgsConstructor
+@Builder
+@JsonNaming(PropertyNamingStrategy.SnakeCaseStrategy.class)
+@Table(name = "tokens")
 public class RefreshToken {
 
     @Id
-    @Column(name = "token_hash", nullable = false, updatable = false, length = 64)
-    private String tokenHash;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
+    private String token;
+
+    private Instant expiryDate;
+
+    @OneToOne
+    @JoinColumn(name = "id", referencedColumnName = "user_id")
     private UserInfo userInfo;
-
-    @Column(name = "expires_at", nullable = false)
-    private Instant expiresAt;
-
-    public RefreshToken(String tokenHash, UserInfo userInfo, Instant expiresAt) {
-        this.tokenHash = tokenHash;
-        this.userInfo = userInfo;
-        this.expiresAt = expiresAt;
-    }
 }
